@@ -1,0 +1,23 @@
+# Transkriptions-Pipeline.
+# extract_samples.py braucht davon nur numpy - das Zerschneiden der Aufnahmen
+# laeuft ohne jede weitere Installation.
+
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+librosa>=0.10.2
+demucs>=4.0.1
+
+# basic-pitch: Abhaengigkeiten von Hand, weil das Paket tensorflow<2.15.1
+# festnagelt und dafuer ab Python 3.11 kein Rad mehr gebaut wird. Die
+# ONNX-Laufzeit reicht voellig, das Modell liegt als nmp.onnx im Paket.
+onnxruntime
+mir-eval>=0.6
+pretty-midi>=0.2.9
+resampy>=0.4.3   # nicht die von basic-pitch gepinnte 0.4.2: die braucht pkg_resources,
+                 # das setuptools ab 81 nicht mehr mitliefert. Die genutzte API ist gleich.
+scikit-learn
+typing-extensions
+
+# danach einmal:
+#   pip install --no-deps basic-pitch

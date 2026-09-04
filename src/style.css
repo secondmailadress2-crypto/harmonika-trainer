@@ -1,0 +1,718 @@
+/*
+ * Stil: linear.app aus VoltAgent/awesome-design-md.
+ * Dunkle Flaechenleiter statt Schatten, 1px-Haarlinien fuer Tiefe,
+ * Lavendel nur dort, wo es etwas bedeutet.
+ */
+:root {
+  --primaer: #5e6ad2;
+  --primaer-hell: #828fff;
+  --primaer-gedrueckt: #5e69d1;
+
+  --grund: #010102;
+  --flaeche-1: #0f1011;
+  --flaeche-2: #141516;
+  --flaeche-3: #18191a;
+  --flaeche-4: #1c1d1f;
+
+  --linie: #23252a;
+  --linie-stark: #34343a;
+  --linie-hell: #3e3e44;
+
+  --schrift: #f7f8f8;
+  --schrift-gedaempft: #d0d6e0;
+  --schrift-leise: #8a8f98;
+  --schrift-tertiaer: #62666d;
+
+  --druck: #e0a458;
+  --druck-tief: #3a2c17;
+  --zug: #7b86ff;
+  --zug-tief: #1d2044;
+  --warnung: #d2504a;
+  --gut: #27a644;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pille: 9999px;
+
+  --s-xxs: 4px;
+  --s-xs: 8px;
+  --s-sm: 12px;
+  --s-md: 16px;
+  --s-lg: 24px;
+  --s-xl: 32px;
+
+  --sans: 'Inter', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--grund);
+  color: var(--schrift);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.05px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+h1 {
+  font-size: 20px;
+  letter-spacing: -0.6px;
+}
+h2 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--schrift-leise);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+p {
+  margin: 0;
+}
+
+#app {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--s-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-md);
+}
+
+/* ---------- Kopf ---------- */
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  padding-bottom: var(--s-md);
+  border-bottom: 1px solid var(--linie);
+}
+.marke {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+}
+.marke-punkt {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-md);
+  background: linear-gradient(140deg, var(--primaer), var(--zug));
+  position: relative;
+  flex: none;
+}
+.marke-punkt::after {
+  content: '';
+  position: absolute;
+  inset: 7px 5px;
+  border-left: 2px solid rgba(255, 255, 255, 0.85);
+  border-right: 2px solid rgba(255, 255, 255, 0.85);
+}
+.marke p {
+  color: var(--schrift-tertiaer);
+  font-size: 12px;
+}
+.kopf-rechts {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+}
+
+/* ---------- Bausteine ---------- */
+.karte {
+  background: var(--flaeche-1);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-lg);
+  padding: var(--s-md);
+}
+.karte-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm);
+  margin-bottom: var(--s-md);
+  flex-wrap: wrap;
+}
+
+.knopf {
+  background: var(--flaeche-2);
+  color: var(--schrift);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+  padding: 7px 12px;
+  font: 500 13px/1.2 var(--sans);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+.knopf:hover {
+  background: var(--flaeche-3);
+  border-color: var(--linie-stark);
+}
+.knopf:active {
+  background: var(--flaeche-4);
+}
+.knopf:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.knopf-primaer {
+  background: var(--primaer);
+  border-color: var(--primaer);
+  color: #fff;
+}
+.knopf-primaer:hover {
+  background: var(--primaer-hell);
+  border-color: var(--primaer-hell);
+}
+.knopf.aktiv {
+  background: var(--primaer);
+  border-color: var(--primaer);
+  color: #fff;
+}
+.knopf-gross {
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+.segment {
+  display: inline-flex;
+  background: var(--grund);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-pille);
+  padding: 2px;
+  gap: 2px;
+}
+.segment button {
+  background: none;
+  border: 0;
+  color: var(--schrift-leise);
+  padding: 5px 12px;
+  border-radius: var(--r-pille);
+  font: 500 12px/1.2 var(--sans);
+  cursor: pointer;
+}
+.segment button.aktiv {
+  background: var(--flaeche-3);
+  color: var(--schrift);
+}
+
+.pille {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--flaeche-1);
+  border: 1px solid var(--linie);
+  color: var(--schrift-leise);
+  border-radius: var(--r-pille);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+.pille.gut {
+  color: var(--gut);
+  border-color: #1d3a24;
+}
+.pille.warn {
+  color: var(--warnung);
+  border-color: #3a1f1e;
+}
+
+input[type='text'],
+input[type='number'],
+textarea,
+select {
+  background: var(--flaeche-1);
+  color: var(--schrift);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+  padding: 7px 10px;
+  font: 400 13px/1.5 var(--sans);
+  width: 100%;
+}
+textarea {
+  font-family: var(--mono);
+  resize: vertical;
+  min-height: 90px;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--primaer-gedrueckt);
+  outline-offset: -1px;
+  border-color: var(--linie-stark);
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--linie-stark);
+  border-radius: var(--r-pille);
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--schrift);
+  border: 0;
+}
+label.feld {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--schrift-tertiaer);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.raster {
+  display: grid;
+  gap: var(--s-sm);
+}
+.zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--s-xs);
+  flex-wrap: wrap;
+}
+.mono {
+  font-family: var(--mono);
+}
+.leise {
+  color: var(--schrift-leise);
+}
+.tertiaer {
+  color: var(--schrift-tertiaer);
+}
+
+/* ---------- Buehne ---------- */
+.buehne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--s-md);
+  align-items: stretch;
+}
+.karte-griffbrett {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+}
+.griffbrett {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.griffbrett svg {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(520px, 58vh);
+}
+.seitenspalte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-md);
+  min-width: 0;
+}
+
+/* Knopf im Griffbrett */
+.gb-knopf {
+  fill: var(--flaeche-3);
+  stroke: var(--linie);
+  stroke-width: 1;
+  transition: fill 0.08s;
+  cursor: pointer;
+}
+.gb-knopf.melodie-druck {
+  fill: var(--druck);
+  stroke: var(--druck);
+}
+.gb-knopf.melodie-zug {
+  fill: var(--zug);
+  stroke: var(--zug);
+}
+.gb-knopf.naechste {
+  fill: var(--flaeche-4);
+  stroke: var(--linie-hell);
+}
+.gb-knopf.defekt {
+  fill: var(--flaeche-2);
+  stroke: var(--warnung);
+  stroke-dasharray: 2 2;
+}
+.gb-ring {
+  fill: none;
+  stroke-width: 2.5;
+}
+.gb-ring.druck {
+  stroke: var(--druck);
+}
+.gb-ring.zug {
+  stroke: var(--zug);
+}
+.gb-text {
+  font: 500 9px var(--mono);
+  fill: var(--schrift-tertiaer);
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+.gb-text.hell {
+  fill: var(--grund);
+  font-weight: 500;
+}
+.gb-nr {
+  font: 400 8px var(--mono);
+  fill: var(--schrift-tertiaer);
+  text-anchor: middle;
+}
+.gb-reihe-titel {
+  font: 500 10px var(--mono);
+  fill: var(--schrift-leise);
+  text-anchor: middle;
+  letter-spacing: 0.4px;
+}
+
+/* ---------- Balg ---------- */
+.balg-richtung {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  margin: 2px 0 var(--s-sm);
+}
+.balg-richtung.druck {
+  color: var(--druck);
+}
+.balg-richtung.zug {
+  color: var(--zug);
+}
+.balg-balken {
+  height: 10px;
+  border-radius: var(--r-pille);
+  background: var(--flaeche-3);
+  border: 1px solid var(--linie);
+  position: relative;
+  overflow: hidden;
+}
+.balg-fuellung {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, var(--druck), var(--zug));
+  transition: width 0.08s linear;
+}
+.balg-marken {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--schrift-tertiaer);
+  margin-top: 4px;
+  font-family: var(--mono);
+}
+
+/* ---------- Ableser ---------- */
+.ableser-jetzt {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -1.4px;
+  line-height: 1.05;
+}
+.ableser-griff {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--schrift-gedaempft);
+  margin-top: 2px;
+}
+.ableser-naechste {
+  margin-top: var(--s-sm);
+  padding-top: var(--s-sm);
+  border-top: 1px solid var(--linie);
+  color: var(--schrift-tertiaer);
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+/* ---------- Transport ---------- */
+.transport {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-sm);
+}
+.transport-reihe {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  flex-wrap: wrap;
+}
+.transport-regler {
+  display: flex;
+  align-items: center;
+  gap: var(--s-xs);
+  min-width: 190px;
+}
+.transport-regler span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--schrift-tertiaer);
+  white-space: nowrap;
+}
+.fortschritt {
+  position: relative;
+  height: 34px;
+  background: var(--grund);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  cursor: pointer;
+}
+.fortschritt canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fortschritt-zeiger {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--schrift);
+  pointer-events: none;
+}
+.zeitanzeige {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--schrift-leise);
+  min-width: 96px;
+  text-align: right;
+}
+
+/* ---------- Reiter ---------- */
+.reiter {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--linie);
+  overflow-x: auto;
+}
+.reiter button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--schrift-leise);
+  padding: 9px 14px;
+  font: 500 13px/1.2 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.reiter button:hover {
+  color: var(--schrift);
+}
+.reiter button.aktiv {
+  color: var(--schrift);
+  border-bottom-color: var(--primaer);
+}
+
+.panel {
+  min-height: 260px;
+}
+.panel-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--s-md);
+}
+
+/* ---------- Tabellen ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+th {
+  text-align: left;
+  color: var(--schrift-tertiaer);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--linie);
+  position: sticky;
+  top: 0;
+  background: var(--flaeche-1);
+}
+td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--flaeche-3);
+  color: var(--schrift-gedaempft);
+}
+tr.hervor td {
+  color: var(--schrift);
+  background: var(--flaeche-2);
+}
+.scrollbar {
+  max-height: 300px;
+  overflow: auto;
+}
+
+/* ---------- Kennzahlen ---------- */
+.kennzahl {
+  background: var(--flaeche-2);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}
+.kennzahl .wert {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  font-family: var(--mono);
+}
+.kennzahl .name {
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--schrift-tertiaer);
+  margin-top: 2px;
+}
+.kennzahl.warn .wert {
+  color: var(--warnung);
+}
+.kennzahl.gut .wert {
+  color: var(--gut);
+}
+
+/* ---------- Editor ---------- */
+.editor-flaeche {
+  position: relative;
+  background: var(--grund);
+  border: 1px solid var(--linie);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.editor-flaeche canvas {
+  display: block;
+  width: 100%;
+}
+.editor-hinweis {
+  font-size: 11px;
+  color: var(--schrift-tertiaer);
+  line-height: 1.6;
+}
+.editor-leiste {
+  display: flex;
+  gap: var(--s-xs);
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--s-sm);
+}
+
+/* ---------- Spurauswahl beim MIDI-Import ---------- */
+.spurwahl {
+  background: var(--flaeche-2);
+  border-color: var(--linie-stark);
+}
+.spur-zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  padding: 8px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+}
+.spur-zeile + .spur-zeile {
+  margin-top: 4px;
+}
+.spur-zeile.empfohlen {
+  background: var(--flaeche-3);
+  border-color: var(--linie-stark);
+}
+.spur-zeile .pille {
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 10px;
+}
+
+/* ---------- Instrument-Editor ---------- */
+.belegung {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.belegung input {
+  width: 62px;
+  padding: 3px 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: center;
+}
+.belegung input.fehler {
+  border-color: var(--warnung);
+  color: var(--warnung);
+}
+
+.hinweisleiste {
+  display: flex;
+  gap: var(--s-xs);
+  align-items: flex-start;
+  background: var(--flaeche-2);
+  border: 1px solid var(--linie);
+  border-left: 2px solid var(--primaer);
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--schrift-gedaempft);
+  line-height: 1.6;
+}
+.hinweisleiste.warn {
+  border-left-color: var(--warnung);
+}
+
+@media (max-width: 1023px) {
+  .buehne {
+    grid-template-columns: 1fr;
+  }
+  .seitenspalte {
+    flex-direction: row;
+  }
+  .seitenspalte > * {
+    flex: 1;
+  }
+}
+@media (max-width: 767px) {
+  #app {
+    padding: var(--s-sm);
+  }
+  .seitenspalte {
+    flex-direction: column;
+  }
+}

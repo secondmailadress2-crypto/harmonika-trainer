@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harmonika-Trainer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+
+    <!--
+      Besucherzaehlung, damit man sieht, ob die Seite jemand benutzt.
+      GoatCounter ist fuer nichtkommerzielle Seiten kostenlos, setzt keine
+      Cookies und speichert keine personenbezogenen Daten - deshalb braucht
+      es dafuer auch kein Zustimmungsbanner.
+
+      Einrichten: auf goatcounter.com ein Konto anlegen, den gewaehlten Code
+      unten statt DEIN-CODE eintragen. Solange der Platzhalter drinsteht,
+      wird nichts geladen.
+    -->
+    <script>
+      (function () {
+        var code = 'DEIN-CODE';
+        if (code === 'DEIN' + '-CODE') return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = '//gc.zgo.at/count.js';
+        s.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
+        document.head.appendChild(s);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="kopf">
+        <div class="marke">
+          <span class="marke-punkt" aria-hidden="true"></span>
+          <div>
+            <h1>Harmonika-Trainer</h1>
+            <p id="instrument-name">Belegung wird geladen …</p>
+          </div>
+        </div>
+        <div class="kopf-rechts">
+          <span id="ladezustand" class="pille">Samples werden geladen …</span>
+          <button id="btn-audio" class="knopf knopf-primaer">Ton einschalten</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="buehne">
+          <div class="karte karte-griffbrett">
+            <div class="karte-kopf">
+              <h2>Griffbrett</h2>
+              <div class="segment" id="ausrichtung">
+                <button data-wert="hoch">hochkant</button>
+                <button data-wert="quer" class="aktiv">quer</button>
+              </div>
+            </div>
+            <div id="griffbrett" class="griffbrett"></div>
+          </div>
+          <aside class="seitenspalte">
+            <div class="karte" id="balg"></div>
+            <div class="karte" id="ableser"></div>
+          </aside>
+        </section>
+
+        <section class="karte transport" id="transport">
+          <div class="hinweisleiste">
+            Der Browser lässt Ton erst nach einem Klick zu. „Ton einschalten" oben
+            rechts lädt die 91 Aufnahmen des Instruments, danach erscheint hier der
+            Transport.
+          </div>
+        </section>
+
+        <nav class="reiter" id="reiter" role="tablist"></nav>
+        <section class="karte panel" id="panel"></section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "instrument": "Novak/Michlbauer Premium Classic, 4-reihig, Stimmung G-C-F-B",
+  "stimmung_hz": 440.2,
+  "diskant_knoepfe": 46,
+  "hinweis": "Reihe 1 Knopf 1+2 sind Gleichtoene (As4, Cis5) und sitzen kinnseitig. Reihe 2 Knopf 6 ist Gleichton G4. Reihe 1 Knopf 13 ist auf Zug defekt (blaest nur Luft).",
+  "reihen": [
+    {
+      "nr": 1,
+      "tonart": "G",
+      "knoepfe": 13,
+      "druck": [
+        "As4",
+        "Cis5",
+        "D3",
+        "G3",
+        "H3",
+        "D4",
+        "G4",
+        "H4",
+        "D5",
+        "G5",
+        "H5",
+        "D6",
+        "G6"
+      ],
+      "zug": [
+        "As4",
+        "Cis5",
+        "Fis3",
+        "A3",
+        "C4",
+        "E4",
+        "Fis4",
+        "A4",
+        "C5",
+        "E5",
+        "Fis5",
+        "C6",
+        "defekt"
+      ]
+    },
+    {
+      "nr": 2,
+      "tonart": "C",
+      "knoepfe": 12,
+      "druck": [
+        "C3",
+        "E3",
+        "G3",
+        "C4",
+        "E4",
+        "G4",
+        "C5",
+        "E5",
+        "G5",
+        "C6",
+        "E6",
+        "G6"
+      ],
+      "zug": [
+        "F3",
+        "G3",
+        "H3",
+        "D4",
+        "F4",
+        "G4",
+        "H4",
+        "D5",
+        "F5",
+        "A5",
+        "H5",
+        "D6"
+      ]
+    },
+    {
+      "nr": 3,
+      "tonart": "F",
+      "knoepfe": 11,
+      "druck": [
+        "F3",
+        "A3",
+        "C4",
+        "F4",
+        "A4",
+        "C5",
+        "F5",
+        "A5",
+        "C6",
+        "F6",
+        "A6"
+      ],
+      "zug": [
+        "B3",
+        "C4",
+        "E4",
+        "G4",
+        "B4",
+        "C5",
+        "E5",
+        "G5",
+        "B5",
+        "D6",
+        "E6"
+      ]
+    },
+    {
+      "nr": 4,
+      "tonart": "B",
+      "knoepfe": 10,
+      "druck": [
+        "B3",
+        "D4",
+        "F4",
+        "B4",
+        "D5",
+        "F5",
+        "B5",
+        "D6",
+        "F6",
+        "B6"
+      ],
+      "zug": [
+        "Es4",
+        "F4",
+        "A4",
+        "C5",
+        "Es5",
+        "F5",
+        "A5",
+        "C6",
+        "Es6",
+        "G6"
+      ]
+    }
+  ]
+}

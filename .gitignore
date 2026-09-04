@@ -1,0 +1,10 @@
+node_modules/
+dist/
+rows/
+transcribe/.venv/
+transcribe/out/
+__pycache__/
+# Die WAVs sind das Original und bleiben lokal. Ausgeliefert wird AAC -
+# gleiche Stimmung, ein Fuenftel der Groesse.
+*.wav
+samples-original/
