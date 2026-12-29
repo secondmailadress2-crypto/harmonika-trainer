@@ -696,6 +696,15 @@ tr.hervor td {
   color: var(--warnung);
 }
 
+.datenschutz {
+  color: var(--schrift-leise);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.datenschutz a {
+  color: inherit;
+}
+
 .hinweisleiste {
   display: flex;
   gap: var(--s-xs);
