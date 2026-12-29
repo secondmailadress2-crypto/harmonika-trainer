@@ -9,6 +9,7 @@ import { Griffbrett, type Ausrichtung, type Beschriftung, type Reihenfolge } fro
 import { Ableser, Balganzeige, el } from './ui/bellows';
 import { Transport } from './ui/transport';
 import { Editor } from './ui/editor';
+import { zaehle } from './zaehler';
 import {
   diagnosePanel,
   griffPanel,
@@ -199,6 +200,7 @@ class App implements AppKontext {
       stand.textContent = `${this.sampler.anzahl} Samples, ${ergebnis.fehlend.length} fehlen`;
     }
     knopf.textContent = 'Ton läuft';
+    zaehle('ton-eingeschaltet', 'Ton eingeschaltet');
     knopf.classList.remove('knopf-primaer');
 
     this.scheduler = new Scheduler(this.ctx, this.sampler, {

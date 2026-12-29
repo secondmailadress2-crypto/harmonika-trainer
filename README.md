@@ -50,10 +50,11 @@ derselben YIN-Prüfung belegt wie beim Zerschneiden: Median 5,6 Cent, größte
 Die WAV-Originale liegen unter `samples-original/` und sind absichtlich weder
 im Repo noch im Build. Sie gehören nicht ins Netz, nur ins Archiv.
 
-**Besucherzählung:** In `index.html` steckt ein Platzhalter für
-[GoatCounter](https://www.goatcounter.com) — kostenlos für nichtkommerzielle
-Seiten, ohne Cookies, damit auch ohne Zustimmungsbanner. Solange `DEIN-CODE`
-drinsteht, wird nichts geladen.
+**Besucherzählung:** [GoatCounter](https://trainerdelux.goatcounter.com),
+kostenlos für nichtkommerzielle Seiten, ohne Cookies. Gezählt werden Besuche
+sowie die Ereignisse `ton-eingeschaltet` und `stueck-gestartet`
+(`src/zaehler.ts`). `localhost` zählt nicht mit. Eigene Besuche nimmt man aus,
+indem man die Seite einmal mit `#toggle-goatcounter` am Ende der Adresse öffnet.
 
 ---
 

@@ -4,35 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Harmonika-Trainer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="/src/style.css" />
 
     <!--
-      Besucherzaehlung, damit man sieht, ob die Seite jemand benutzt.
-      GoatCounter ist fuer nichtkommerzielle Seiten kostenlos, setzt keine
-      Cookies und speichert keine personenbezogenen Daten - deshalb braucht
-      es dafuer auch kein Zustimmungsbanner.
-
-      Einrichten: auf goatcounter.com ein Konto anlegen, den gewaehlten Code
-      unten statt DEIN-CODE eintragen. Solange der Platzhalter drinsteht,
-      wird nichts geladen.
+      Besucherzaehlung ohne Cookies: https://trainerdelux.goatcounter.com
+      Eigene Besuche ausnehmen: Seite einmal mit #toggle-goatcounter oeffnen.
+      localhost zaehlt GoatCounter von selbst nicht mit.
     -->
-    <script>
-      (function () {
-        var code = 'DEIN-CODE';
-        if (code === 'DEIN' + '-CODE') return;
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = '//gc.zgo.at/count.js';
-        s.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
-        document.head.appendChild(s);
-      })();
-    </script>
+    <script
+      data-goatcounter="https://trainerdelux.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
   </head>
   <body>
     <div id="app">

@@ -1,6 +1,7 @@
 import type { Scheduler } from '../audio/scheduler';
 import type { GegriffeneNote } from '../core/solver';
 import { el } from './bellows';
+import { zaehle } from '../zaehler';
 
 const FARBE = {
   druck: '#e0a458',
@@ -153,7 +154,10 @@ export class Transport {
 
   private umschalten() {
     if (this.scheduler.laeuft) this.scheduler.stop();
-    else this.scheduler.start();
+    else {
+      this.scheduler.start();
+      zaehle('stueck-gestartet', 'Stück gestartet');
+    }
     this.aktualisiereKnoepfe();
   }
 
